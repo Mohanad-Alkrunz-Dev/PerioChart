@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<!-- Copyright 2024 Christoph A. Ramseier.
+     All rights reserved. -->
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Periodontal Chart online - www.perio-tools.com</title>
+<link href="../common/css/_index.css%3Fv=1.1.css" rel="stylesheet" type="text/css">
+<link href="css/_index_lang.css%3Fv=1.0.css" rel="stylesheet" type="text/css">
+<link href="../common/css/_css_modal_contact.css%3Fv=1.0.css" rel="stylesheet" type="text/css">
+<!-- Matomo -->
+<script>
+    var _paq = window._paq = window._paq || [];
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+        var u="//matomo.perio-tools.com/";
+        _paq.push(['setTrackerUrl', u+'matomo.php']);
+        _paq.push(['setSiteId', '4']);
+        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+        g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+</script>
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.periodontalchart-online.com/img/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/icons/favicon-16x16.png">
+<link rel="manifest" href="../img/icons/site.webmanifest.html">
+<link rel="mask-icon" href="https://www.periodontalchart-online.com/img/icons/safari-pinned-tab.svg" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+<meta name="keywords" content="Periodontal Chart, Perio Chart,Probing Depth, Attachment, Attachment Loss, Attachment Level, Bleeding on Probing, BOP, Plaque, Tooth, Implant">
+<meta name="description" content="Periodontal Chart displays the probing depths and the attachment levels on six sites per tooth or implant.">
+<meta name="author" content="Christoph A. Ramseier">
+</head>
+
+<body>
+    <button onclick="scroll_to_top()" id="scroll-to-top-button" title="Go To Top"><img src="../img/svg/fa/angle-up-solid.svg" width="14" alt=""/></button>
+
+    <div class="page">
+
+                <div class="top-menu">
+			<div class="top-menu-social">
+				<a href="https://www.facebook.com/periotools" target="_blank">
+					<img src="../img/svg/fa/facebook-f.svg" alt="Facebook" class="social-icon">
+				</a>
+				<a href="https://www.instagram.com/perio_tools_online/" target="_blank">
+					<img src="../img/svg/fa/instagram.svg" alt="Instagram" class="social-icon">
+				</a>
+				<a href="https://www.linkedin.com/company/perio-tools-com/" target="_blank">
+					<img src="../img/svg/fa/linkedin-in.svg" alt="LinkedIn" class="social-icon">
+				</a>
+			</div>
+			<div class="top-menu-items">
+				<div class="top-menu-item">
+					<a href="https://www.perio-tools.com/translations/" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')">
+						<p class="top-menu-text">Translations</p>
+					</a>
+				</div>
+				<div class="top-menu-item">
+					<a href="https://www.perio-tools.com/disclaimer/" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')">
+						<p class="top-menu-text">Disclaimer</p>
+					</a>
+				</div>
+				<div class="top-menu-item">
+					<a href="https://www.perio-tools.com/impressum/" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')">
+						<p class="top-menu-text">Impressum</p>
+					</a>
+				</div>
+			</div>
+		</div>
+                <div class="header">
+            <a href="index.html" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img id="logo" src="../img/logo/logo_periodontalchart-online_1218x120.jpg" height="60" alt="periodontalchart-online-logo"></a>
+        </div>
+
+		<style>
+			#container {
+				position: relative;
+				/*left: 718px;*/
+				left: 768px;
+				top: -40px;
+				width: 500px;
+				word-wrap: break-word;
+				font-family: Arial, sans-serif;
+				color: #8F8F8F;
+			}
+			.thank-you {
+				display: inline;
+				opacity: 0;
+				transform: scale(1);
+				transition: opacity 1s ease-in-out, transform 0.5s ease-in-out;
+			}
+			.thank-you.visible {
+				opacity: 1;
+			}
+		</style>
+
+		<script>
+			/*document.addEventListener('DOMContentLoaded', () => {
+				const messages = [
+					"&nbsp;&nbsp;Thank you",
+					"Gracias",
+					"Obrigado",
+					"Grazie",
+					"감사합니다",
+					"Danke",
+					"Ευχαριστώ",
+					"תודה",
+					"&nbsp;Merci",
+					"&nbsp;谢谢",
+					"&nbsp;ありがとう",
+					"&nbsp;Hvala",
+					"&nbsp;Dziękuję",
+					"&nbsp;Köszönöm",
+					"&nbsp;شكراً",
+					"&nbsp;Ačiū",
+					"&nbsp;Cảm ơn",
+					"Dank u",
+					"&nbsp;धन्यवाद",
+					"Tack",
+					"Terima kasih",
+					"... for using ",
+					'<span style="color:#0B3E62; font-weight: bold;">perio tools</span>.'
+				];
+
+				const container = document.getElementById('container');
+				let delay = 200;
+
+				messages.forEach((message, index) => {
+					const span = document.createElement('span');
+					span.className = 'thank-you';
+					span.style.transitionDelay = `${index * delay}ms`;
+					span.innerHTML = message + ' ';
+					container.appendChild(span);
+				});
+
+				const thankYous = document.querySelectorAll('.thank-you');
+				thankYous.forEach((span, index) => {
+					setTimeout(() => {
+						span.classList.add('visible');
+					}, index * delay);
+
+					setTimeout(() => {
+						span.classList.remove('visible');
+						span.style.opacity = 1;
+					}, index * delay + 1000);
+				});
+			});*/
+		</script>
+
+        <!-- <div class="header">
+            <a href="https://www.periodontalchart-online.com/uk/" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')">
+                <img id="logo" src="../img/logo/logo_periodontalchart-online_1218x120.jpg" style="height: 60px; position: relative; left: 20px;" alt="periodontalchart-online-logo">
+            </a>
+			
+			<div id="container"></div>
+
+        </div> -->
+
+        <!-- <div class="header">
+            <a href="https://www.periodontalchart-online.com/uk/" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')">
+                <img id="logo" src="../img/logo/logo_periodontalchart-online_1218x120.jpg" style="height: 60px; position: relative; top: -31px; left: 20px;" alt="periodontalchart-online-logo">
+            </a>
+            <a href="https://efp.org/gumhealthday" target="_blank">
+				<img src="../img/jpg/ghd/2024/logoGHD.jpeg" height="60" alt="Gum Health Day 2024" style="position: relative; left: 227px; top: -1px; height: 120px;">
+			</a>
+                        <a href="https://efp.org/gumhealthday" target="_blank"><img src="../img/jpg/ghd/2024/02_FeedPost.jpg" height="60" alt="Gum Health Day 2024" style="position: relative; left: 239px; top: -1px; height: 120px;"></a>
+            <a href="https://efp.org/gumhealthday" target="_blank" style="position: relative; left: 151px; top: -14px; color: white; font-family: Heebo, Arial, Helvetica, sans-serif; font-size: 12px;">#GumsRock</a>
+            <a href="https://efp.org/gumhealthday" target="_blank" style="position: relative; left: -139px; top: -14px; color: white; font-family: Heebo, Arial, Helvetica, sans-serif; font-size: 12px;">Read more ...</a>
+        </div> -->
+                <div class="menu">
+            <div class="menu-item">
+                <a href="https://www.perio-tools.com/" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><p class="menu-text">perio-tools.com</p></a>
+            </div>
+            <div class="menu-item">
+                <a href="index.html#Instructions"><p class="menu-text">Manual</p></a>
+            </div>
+            <div class="menu-item">
+                <a href="index.html#Download"><p class="menu-text">Download</p></a>
+            </div>
+            <div class="menu-item">
+                <a href="index.html#Calibration"><p class="menu-text">Calibration</p></a>
+            </div>
+            <div class="menu-item">
+                <p class="menu-text" style="cursor: pointer;" onclick="open_contact();">Contact</p>
+            </div>
+            
+                        
+            <div class="menu-item">
+                <a href="https://www.periodontal-health.com/" target=”_blank”><p class="menu-text"><img src="../img/svg/parodont_logo.svg" height="16" alt="parodont.ch logo"><span style="color: #F35553;"> Patient Information</span></a>
+            </div>
+            <div class="menu-item">
+                <a href="https://www.periodontalchart-online.com/new_functions/" target="_blank"><p class="menu-text"><span style="color: #F35553;">New Functions</span></p></a>
+            </div>
+            <div class="modal" id="modal_contact">
+    
+  <div class="modal-content">
+      
+    <span class="close" onclick="close_contact();">&times;</span>
+      
+        <p class="manual-title">Contact</p>
+
+        <p class="parameter-text">We are looking forward to receiving any feedback or suggestions to further optimize our online periodontal charting tool.</p>
+
+        <div class="contact-box">
+            <div class="contact-box-column">
+                <p class="parameter-subtitle">Programming & Design</p>
+                <p class="parameter-text">Prof. Dr. Christoph A. Ramseier, MAS<br>
+                    Associate Professor, University of Bern, Switzerland<br>
+                    Periodontist SSP, EFP<br>
+                    Master of Advanced Studies (MAS) in Periodontology, University of Bern</p>
+                <p class="parameter-text">E-mail: <a href="mailto:christoph_ramseier@bluewin.ch">christoph_ramseier@bluewin.ch</a></p>
+            </div>
+            <div class="contact-box-column">
+                <p class="parameter-subtitle">Illustrations</p>
+                <p class="parameter-text">Christian A. Wolf<br>
+                    Dr. med. dent., Dr. med.</p>
+                <p class="parameter-text">Bernadette Rawyler<br>
+                    Scientific Illustrator<br>
+                    School of Dental Medicine (zmk bern), University of Bern</p>
+            </div>
+          </div>
+
+        <p class="manual-title">Acknowledgements</p>
+
+        <p class="parameter-text">Faculty and graduate students of the Department of Periodontology at the University of Bern are greatly acknowledged for their support during the development of this online form.</p>
+
+        <p class="parameter-text">A special thank you goes to Bernita Bush, RDH, BS for the English translation of this website.</p>
+
+  </div>
+    
+</div>                    <div class="language-menu-item">
+            <ul>
+                <li><a href="index.html#">Languages <img src="../img/svg/fa/caret-down-solid.svg" width="9" alt=""/></a>
+                    <ul>
+                        <li><a href="https://www.periodontalchart-online.com/uk" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/gb.png">English (UK)</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/us" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/us.png">English (US)</a></li>
+                        <li><a href="https://www.parodontalstatus.ch" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/de.png">German</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/fr" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/fr.png">French</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/it" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/it.png">Italian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/es" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/es.png">Spanish</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/eu" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/eu.png">Basque</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/pt" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/br.png">Portuguese (BR)</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/pt" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/pt.png">Portuguese (PT)</a></li>
+						<li><a href="https://www.periodontalchart-online.com/in" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/in.png">Hindi</a></li>
+						<li><a href="https://www.periodontalchart-online.com/ur" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/pk.png">Urdu</a></li>
+						<li><a href="https://www.periodontalchart-online.com/ks" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/in.png">Kashmiri</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/pl" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/pl.png">Polish</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/dk" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/dk.png">Danish</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/ro" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/ro.png">Romanian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/bg" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/bg.png">Bulgarian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/hr" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/hr.png">Croatian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/si" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/si.png">Slovenian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/cn" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/cn.png">Chinese</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/jp" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/jp.png">Japanese</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/ru" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/ru.png">Russian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/ua" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/ua.png">Ukrainian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/ge" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/ge.png">Georgian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/az" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/az.png">Azerbaijani</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/tr" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/tr.png">Turkish</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/lv" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/lv.png">Latvian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/lt" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/lt.png">Lithuanian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/ar" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/sa.png">Arabic</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/fa" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/ir.png">Farsi</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/my" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/my.png">Malaysian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/vi" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/vn.png">Vietnamese</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/il" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/il.png">Hebrew</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/nl" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/nl.png">Dutch</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/hu" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/hu.png">Hungarian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/cz" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/cz.png">Czech</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/gr" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/gr.png">Greek</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/mk" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/mk.png">Macedonian</a></li>
+                        <li><a href="https://www.periodontalchart-online.com/al" onclick="return confirm('Warning: By leaving this page the entered data will be lost.')"><img class="flag" src="../img/flags/al.png">Albanian</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>        </div>
+        <div class="content">
+            <iframe id="periodontalchart" border="1" frameborder="0" scrolling="no" src="periodontalchart.php.html"></iframe>
+        </div>
+        
+                <div class="content">
+            <div class="manual">
+                <a id="Instructions"> </a>
+
+                <p class="manual-title">How to use the online periodontal chart</p>
+
+                <p class="parameter-text">The following data can be entered to create an online periodontal chart: tooth mobility, furcation involvement, gingival margin (mm), probing depth (mm) and notes. The blue shaded area representing periodontal pockets will be created automatically when the red line which represents the gingival margin and the blue line which represents the attachment level (bottom of the periodontal pocket) are defined.</p>
+
+                <p class="parameter-text">The degree of the furcation is charted using a circle. An open circle (degree 1), a semicircle (degree 2) and a filled in circle (degree 3).</p>
+
+                <div class="abbildung-01">
+
+                    <svg height="700" width="500" style="position: absolute; z-index: 1">
+                        <polygon class="arrows" points="160,58  352,10  352,30"></polygon>
+                        <polygon class="arrows" points="210,97  352,115  352,135"></polygon>
+                        <polygon class="arrows" points="265,154  352,184  352,204"></polygon>
+                        <polygon class="arrows" points="255,194  352,270  352,290"></polygon>
+                        <polygon class="arrows" points="255,600  352,400  352,430"></polygon>
+                        <polygon class="arrows" points="310,620  352,570  352,590"></polygon>
+                    </svg>
+
+                    <img src="../img/jpg/en-anleitung-image-01-high.jpg" id="anleitung-img-01" width="320" alt="Manual for the digital recording of the online periodontal charting tool">
+
+                    <div class="anleitung-box" id="anleitung-box-1">
+                        <p>Clicking the number of any tooth will visually cross out the tooth as well as fade out all its values. Hold down SHIFT and click the number to reset all values of the tooth.</p>
+                    </div>
+
+                    <div class="anleitung-box" id="anleitung-box-2">
+                        <p>Clicking the implant button will replace the tooth symbol with an implant symbol.</p>
+                    </div>
+
+                    <div class="anleitung-box" id="anleitung-box-3">
+                        <p>Bleeding on Probing (BOP) and Plaque will be recorded on six sites per tooth (three buccal and three oral sites, respectively).</p>
+                    </div>
+
+                    <div class="anleitung-box" id="anleitung-box-4">
+                        <p>After entering the vaues hit the TAB key to move the cursor to the next field automatically.</p>
+                    </div>
+
+                    <div class="anleitung-box" id="anleitung-box-5">
+                        <p>Repeated clicking the furcation button will allow to set the degree of any furcation:<br>
+                            1 click:  degree 1<br>
+                            2 clicks: degree 2<br>
+                            3 clicks: degree 3<br>
+                            4 clicks: reset</p>
+                    </div>
+
+                    <div class="anleitung-box" id="anleitung-box-6">
+                        <p>Clicking the note field will allow to enter a short note for each tooth.</p>
+                    </div>
+                </div>
+
+                <div class="hinweis-box" id="hinweis-box-01">
+                    <div class="hinweis-icon"><img src="../img/svg/fa/info-circle-solid.svg" width="20" alt="">
+                    </div>
+                    <p class="hinweis-titel">Note:</p>
+                    <p class="hinweis-text">Recording both Plaque and Bleeding on Probing can be simplified:</p>
+                    <p class="hinweis-text">By clicking on the label for "PLAQUE" or "BLEEDING ON PROBING" the entire line will be marked. By SHIFT-clicking the same labels, the respective lines will be reset.</p>
+                    <p class="hinweis-text">By holding down the SHIFT-key, the tabs can be activated by simply hovering with the mouse arrow (not by clicking).</p>
+                </div>
+
+                <hr>
+
+                <p class="manual-title">How to save the online periodontal chart</p>
+
+                <p class="parameter-text">The data entered into the online periodontal chart can be downloaded as a file directly into the browser's downloads folder.</p>
+
+                <p class="parameter-text">The online periodontal chart can also be saved as a PDF file. Clicking on the 'Print' button opens the print dialogue where Adobe PDF can be selected. Clicking OK allows the user to select a file name and location for the PDF file.</p>
+
+                <img src="../img/jpg/anleitung-image-print-button.jpg" width="180" alt="Print"/>
+
+                <p class="parameter-text">In the printing menu chose "Save as PDF".</p>
+
+                <img src="../img/jpg/en-instruction-image-print-preview-high.jpg" class="anleitung-img" width="650" alt="Online periodontal charting tool print preview"/>
+
+                <div class="hinweis-box" id="hinweis-box-02">
+                    <div class="hinweis-icon"><img src="../img/svg/fa/info-circle-solid.svg" width="20">
+                    </div>
+                    <p class="hinweis-titel">Note:</p>
+                    <p class="hinweis-text">Paper size will need to be set to A4. If necessary (e.g. in Apple Safari), the content can be scaled down below 100%.</p>
+                </div>
+            </div>
+        </div>    
+
+        <div class="content">
+            <div class="manual">
+                <a id="Download"> </a>
+                <p class="manual-title">Download</p>
+
+                <p class="parameter-text">The following chart is available for manual charting and transfer at a later date if the clinical data cannot be simultaneously recorded electronically.</p>
+
+                <img src="svg/en_periodontal_chart_scoring_sheet-01.svg" class="anleitung-img" width="650" alt="Periodontal chart scoring sheet"/>
+
+                <p class="parameter-subtitle">Download: Periodontal Chart Scoring Sheet</p>
+
+                <p class="parameter-text"><img src="../img/svg/fa/file-pdf-regular.svg" height="20" alt=""/> <a href="download/EN_Periodontal_Chart_Scoring_Sheet.pdf" target="_blank">EN_Periodontal_Chart_Scoring_Sheet.pdf <img src="../img/svg/fa/download-solid.svg" height="14" alt="PDF"/></a></p>
+
+                <p class="parameter-text"><img src="../img/svg/fa/file-excel-regular.svg" height="20" alt=""/> <a href="download/EN_Periodontal_Chart_Scoring_Sheet.xlsx" target="_blank">EN_Periodontal_Chart_Scoring_Sheet.xlsx <img src="../img/svg/fa/download-solid.svg" height="14" alt="Excel"/></a></p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="manual">
+                <a id="Calibration"> </a>
+                <p class="manual-title">Calibration of clinical periodontal charting</p>
+
+                <p class="parameter-text">The goal of clinical periodontal charting is to record gingival recessions, probing depths, and attachments levels at six sites per tooth or implant in mm. For all the measurements it appears to be reasonable to round up all the readings measured with the periodontal probe.</p>
+
+                <p class="parameter-subtitle">1. Gingival margin, probing depth, and attachment level</p>
+                <p class="parameter-text">At every site, the value for "Gingival Margin" will be determined first followed by the measurement of the periodontal "Probing Depth". The value of "Attachment Level" will be calculated by the online pariodontal charting tool and displayed with a blue line in the diagram.</p>
+                <p class="parameter-text">The <strong>"Gingival Margin"</strong> as the first value is the distance from the clinical gingival margin to any given reference such as, in most cases, the cemento-enamel junction. Crown margins and the margins of restoration should be chosen as a reference provided they are at least 3mm apical to the cemento-enamel junction (CEJ), otherwise, a virtual reference line should be chosen at the location of the original cemento-enamel junction.</p>
+                <p class="parameter-text">The <strong>"Probing Depth"</strong> as the second value is the distance between the gingival margin and the bottom of the gingival sulcus or the periodontal pocket, respectively.</p>
+                <p class="parameter-text">The <strong>"Attachment Level"</strong> for each site will be calculated based on the following formula:</p>
+                <p class="parameter-text-formel"><span id="highlight-formel"><code>Probing Depth (mm) – Gingival Margin (mm) = Attachment Level (mm)</code></span></p>
+
+                <p class="parameter-sub-subtitle">Healthy periodontium</p>
+                <p class="parameter-text">In a healthy periodontium, the cemento-enamel junction is located below the gingival margin and immediately above the attachment level. There is no attachment loss at sites with a healthy periodontium.</p>
+                <p class="parameter-text">In this case, both values for gingival margin <span id="circle">1</span> and probing depth <span id="circle">2</span> are identical.</p>
+                <img src="../img/jpg/probing-healthy-periodontium.jpg" width="500" alt="Probing healthy periodontium"/>
+                <p class="parameter-text">Yuxarıdakı şəkildə, birləşmə səviyyəsi aşağıdakı düstur əsasında hesablana bilər:</p>
+                <p class="parameter-text-formel"><span id="highlight-formel"><code>Attachment Level 0mm = Probing Depth 2mm – Gingival Margin 2mm</code></span></p>
+
+                <p class="parameter-sub-subtitle">Healthy periimplant tissues</p>
+                <p class="parameter-text">At healthy periimplant sites, the margin of the suprastructure is located somewhat below the margin of the periimplant mucosa. There is no alveolar bone loss at healthy periimplant sites.</p>
+                <img src="../img/jpg/probing-implant.jpg" width="500" alt="Probing healthy implant"/>
+                <p class="parameter-text">Yuxarıdakı şəkildə alveolar sümük (birləşmə) səviyyəsi aşağıdakı düstura əsasən hesablana bilər:</p>
+                <p class="parameter-text-formel"><span id="highlight-formel"><code>Alveolar Bone (Attachment) Level 2mm = Probing Depth 3mm – Mucosal Margin 1mm</code></span></p>
+
+                <p class="parameter-sub-subtitle">Gingival hyperplasia (overgrowth)</p>
+                <p class="parameter-text">In some cases, the cemento-enamel junction may be located far below the gingival margin, however still immediately above the attachment level. This occurs in cases of gingival overgrowth or gingival hyperplasia.</p>
+                <p class="parameter-text">In this case, again, both values for gingival margin <span id="circle">1</span> and probing depth <span id="circle">2</span> are identical.</p>
+                <img src="../img/jpg/probing-gingival-overgrowth.jpg" width="500" alt="Probing gingival overgrowth"/>
+                <p class="parameter-text">Yuxarıdakı şəkildə, birləşmə səviyyəsi aşağıdakı düstur əsasında hesablana bilər:</p>
+                <p class="parameter-text-formel"><span id="highlight-formel"><code>Attachment Level 0mm = Probing depth 5mm – Gingival Margin 5mm</code></span></p>
+                <p class="parameter-text">Note: Pseudo pockets are pockets of 4mm and more without attachment loss.</p>
+
+                <p class="parameter-sub-subtitle">Healthy periimplant tissues in the esthetic zone</p>
+                <p class="parameter-text">At healthy periimplant sites in the esthetic zone, the margin of the suprastructure is located further below the margin of the periimplant mucosa. There is no alveolar bone loss at healthy periimplant sites in the esthetic zone.</p>
+                <img src="../img/jpg/probing-deep-implant.jpg" width="500" alt="Probing deep healthy implant"/>
+                <p class="parameter-text">Yuxarıdakı şəkildə alveolar sümük (birləşmə) səviyyəsi aşağıdakı düstura əsasən hesablana bilər:</p>
+                <p class="parameter-text-formel"><span id="highlight-formel"><code>Alveolar Bone (Attachment) Level 2mm = Probing Depth 5mm – Mucosal Margin 3mm</code></span></p>
+
+                <p class="parameter-sub-subtitle">Periodontal pocket</p>
+                <p class="parameter-text">At some diseased sites, the cemento-enamel junction may be located somewhat below or above the gingival margin. The distance between the gingival margin and the bottom of the periodontal pocket is then recorded as the periodontal probing depth <span id="circle">2</span>.</p>
+                <img src="../img/jpg/probing-periodontal-pocket.jpg" width="500" alt="Probing periodontal pocket"/>
+                <p class="parameter-text">Yuxarıdakı şəkildə, birləşmə səviyyəsi aşağıdakı düstur əsasında hesablana bilər:</p>
+                <p class="parameter-text-formel"><span id="highlight-formel"><code>Attachment Level 5mm = Probing Depth 7mm – Gingival Margin 2mm</code></span></p>
+                <p class="parameter-text">Note: Periodontal pockets of > 4mm following active periodontal thrapy are so called, residual pockets.</p>
+
+                <p class="parameter-sub-subtitle">Periimplant pocket</p>
+                <p class="parameter-text">At sites with periimplantitis, the margin of the suprastructure may be located somewhat below or above the margin of the periimplant mucosa. The distance between the mucosal margin and the bottom of the periimplant pocket is then recorded as the periimplant probing depth <span id="circle">2</span>.</p>
+                <img src="../img/jpg/probing-periimplantitis.jpg" width="500" alt="Probing periimplantitis"/>
+                <p class="parameter-text">Yuxarıdakı şəkildə alveolar sümük (birləşmə) səviyyəsi aşağıdakı düstura əsasən hesablana bilər:</p>
+                <p class="parameter-text-formel"><span id="highlight-formel"><code>Alveolar Bone (Attachment) Level 6mm = Probing Depth 7mm – Mucosal Margin 1mm</code></span></p>
+
+                <p class="parameter-sub-subtitle">Gingival recession</p>
+                <p class="parameter-text">Gingival recession is the condition seen when the gingival margin is located apically to the cemento-enamel junction. The value noted as the gingival margin <span id="circle">1</span> should be recorded as a negative value.</p>
+                <img src="../img/jpg/probing-periodontal-recession.jpg" width="500" alt="Probing gingival recession"/>
+                <p class="parameter-text">Yuxarıdakı şəkildə, birləşmə səviyyəsi aşağıdakı düstur əsasında hesablana bilər:</p>
+                <p class="parameter-text-formel"><span id="highlight-formel"><code>Attachment Level 6mm = Probing Depth 2mm – Gingival Margin -4mm</code></span></p>
+
+                <p class="parameter-sub-subtitle">Periimplant recession</p>
+                <p class="parameter-text">Periimplant recession is the condition seen when the mucosal margin is located apically to the margin of the suprastructure. The value noted as the mucosal margin <span id="circle">1</span> should be recorded as a negative value.</p>
+                <img src="../img/jpg/probing-periimplant-recession.jpg" width="500" alt="Probing periimplant recession"/>
+                <p class="parameter-text">Yuxarıdakı şəkildə alveolar sümük (birləşmə) səviyyəsi aşağıdakı düstura əsasən hesablana bilər:</p>
+                <p class="parameter-text-formel"><span id="highlight-formel"><code>Alveolar Bone (Attachment) Level 4mm = Probing Depth 2mm – Mucosal Margin -2mm</code></span></p>
+
+                <p class="parameter-sub-subtitle">Six sites per tooth or implant</p>
+                <p class="parameter-text">The selection of the six sites per tooth or implant for the measurement of both periodontal pockets and attachment levels is critical. Each tooth or implant is divided into six sections when observed from the occlusal aspect. The site with the deepest periodontal or periimplant probing depth should be recorded for each section.</p>
+                <img src="../img/jpg/probing-six-sites-per-tooth.jpg" width="500" alt="Probing six sites per tooth"/>
+
+                <p class="parameter-sub-subtitle">Angulation of the periodontal probe</p>
+                <p class="parameter-text">The periodontal probe is inserted along the root surface of the tooth in order to measure the periodontal probing depths. The instrument should be angulated in a mesio-distal direction <span id="circle">A</span> or <span id="circle">B</span>, respectively while keeping it parallel to the long axis of the tooth (avoid angulations in a buccal-lingual direction).</p>
+                <img src="../img/jpg/periodontal-probe-angulation.jpg" style="margin-top: 20px;" width="500" alt="Angulation of the periodontal probe"/>
+
+                <p class="parameter-subtitle">2. Severity of furcation involvement</p>
+                <p class="parameter-text">Furcations of all molars and first premolars of the upper jaw should be assessed with a furcation probe. The horizontal component of probing is graded (0 - 3) according to the following criteria (Hamp et al., 1975):</p>
+                <img src="../img/jpg/probing-furcation.jpg" width="500" alt="Probing furcation"/>
+                <p class="parameter-text"><b>Grade 0</b> = Furcation not detectable</p>
+                <p class="parameter-text"><b>Grade 1</b> = Furcation detectable, with a horizontal component of probing ≤3mm</p>
+                <p class="parameter-text"><b>Grade 2</b> = Furcation detectable, with a horizontal component of probing >3mm</p>
+                <p class="parameter-text"><b>Grade 3</b> = Furcation is opened through and through</p>
+
+                <p class="parameter-subtitle">3. Tooth mobility</p>
+                <p class="parameter-text">Tooth mobility should be determined using two single-ended instruments and assessed according to the following criteria (Miller, 1950):</p>
+                <p class="parameter-text"><b>Grade 0</b> = Normal (physiologic) tooth mobility</p>
+                <p class="parameter-text"><b>Grade 1</b> = detectable mobility (up to 1mm horizontally)</p>
+                <p class="parameter-text"><b>Grade 2</b> = detectable mobility (more than 1mm horizontally)</p>
+                <p class="parameter-text"><b>Grade 3</b> = detectable vertical tooth mobility</p>
+
+                <p class="parameter-subtitle">Literature</p>
+                <p class="parameter-reference">Miller S. C., Textbook of Periodontia, 3rd edition, The Blakiston Co., Philadelphia and Toronto,1950.</p>
+                <p class="parameter-reference">Hamp S. E., Nyman S., Lindhe J., Periodontal treatment of multirooted teeth. Results after 5 years. J. Clin. Periodontol. 1975;2:126–135. doi: 10.1111/j.1600-051X.1975.tb01734.x.</p>
+            </div>
+        </div>    
+
+		<div class="footer">
+    <div class="footer-item">
+        <a href="https://www.perio-tools.com/" target="_blank"><p class="footer-text">WWW.PERIO-TOOLS.COM</p></a>
+        <p class="footer-text"><a href="mailto:translations@perio-tools.com">TRANSLATIONS@PERIO-TOOLS.COM</a></p>
+        <a href="https://www.perio-tools.com/translations/" target="_blank"><p class="footer-text"><img src="../img/svg/fa/globe-solid.svg" width="14" alt="Instagram"/> TRANSLATIONS</p></a>
+    </div>
+    <div class="footer-item">
+        <a href="https://www.perio-tools.com/impressum/" target="_blank"><p class="footer-text">IMPRESSUM</p></a>
+        <a href="https://www.perio-tools.com/disclaimer/" target="_blank"><p class="footer-text">DISCLAIMER</p></a>
+        <a href="https://www.facebook.com/periotools" target="_blank"><p class="footer-text"><img src="../img/svg/fa/facebook.svg" width="14" alt="Facebook"/> FACEBOOK</p></a>
+    </div>
+    <div class="footer-item">
+        <a href="https://www.perio-tools.com/privacy-policy/" target="_blank"><p class="footer-text">PRIVACY-POLICY</p></a>
+        <p class="footer-text"><a href="mailto:feedback@perio-tools.com">FEEDBACK@PERIO-TOOLS.COM</a></p>
+        <a href="https://www.instagram.com/perio_tools_online/" target="_blank"><p class="footer-text"><img src="../img/svg/fa/square-instagram.svg" width="14" alt="Instagram"/> INSTAGRAM</p></a>
+    </div>
+</div>
+		<div class="copyright">
+    <p class="copyright-text">Copyright (C) by www.perio-tools.com</p>
+</div>
+
+    </div>
+
+    <script type="text/javascript" src="../common/js/open_modal.js%3Fv=1.0"></script>
+    <script type="text/javascript" src="../common/js/scroll_to_top.js%3Fv=1.0"></script>
+
+</body>
+
+</html>

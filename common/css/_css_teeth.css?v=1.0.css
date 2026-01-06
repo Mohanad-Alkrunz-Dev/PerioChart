@@ -1,0 +1,57 @@
+@charset "utf-8";
+/* CSS Document */
+
+@import "teeth/1/18.css%3Fv=1.0.css";
+@import "teeth/1/17.css%3Fv=1.0.css";
+@import "teeth/1/16.css%3Fv=1.0.css";
+@import "teeth/1/15.css%3Fv=1.0.css";
+@import "teeth/1/14.css%3Fv=1.0.css";
+@import "teeth/1/13.css%3Fv=1.0.css";
+@import "teeth/1/12.css%3Fv=1.0.css";
+@import "teeth/1/11.css%3Fv=1.0.css";
+
+@import "teeth/2/21.css%3Fv=1.0.css";
+@import "teeth/2/22.css%3Fv=1.0.css";
+@import "teeth/2/23.css%3Fv=1.0.css";
+@import "teeth/2/24.css%3Fv=1.0.css";
+@import "teeth/2/25.css%3Fv=1.0.css";
+@import "teeth/2/26.css%3Fv=1.0.css";
+@import "teeth/2/27.css%3Fv=1.0.css";
+@import "teeth/2/28.css%3Fv=1.0.css";
+
+@import "teeth/3/38.css%3Fv=1.0.css";
+@import "teeth/3/37.css%3Fv=1.0.css";
+@import "teeth/3/36.css%3Fv=1.0.css";
+@import "teeth/3/35.css%3Fv=1.0.css";
+@import "teeth/3/34.css%3Fv=1.0.css";
+@import "teeth/3/33.css%3Fv=1.0.css";
+@import "teeth/3/32.css%3Fv=1.0.css";
+@import "teeth/3/31.css%3Fv=1.0.css";
+
+@import "teeth/4/41.css%3Fv=1.0.css";
+@import "teeth/4/42.css%3Fv=1.0.css";
+@import "teeth/4/43.css%3Fv=1.0.css";
+@import "teeth/4/44.css%3Fv=1.0.css";
+@import "teeth/4/45.css%3Fv=1.0.css";
+@import "teeth/4/46.css%3Fv=1.0.css";
+@import "teeth/4/47.css%3Fv=1.0.css";
+@import "teeth/4/48.css%3Fv=1.0.css";
+
+.tooth_hover_btn {
+	position: absolute;
+	z-index: 40;
+	line-height: 14.5px;
+	background-color: #ECECEC;
+	text-align: center;
+	font-family: "Arial Narrow", Sans-Serif;
+	font-weight: bold;
+	font-size: 14px;
+	-webkit-user-select: none; /* Chrome/Safari */        
+	-moz-user-select: none; /* Firefox */
+	-ms-user-select: none; /* IE10+ */
+	cursor: pointer;
+}
+
+.tooth_hover_btn:hover {
+	background-color: #D3DFE7;
+}
